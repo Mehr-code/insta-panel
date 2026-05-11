@@ -1,0 +1,235 @@
+https://github.com/shadcn-ui/ui/tree/main/apps/v4/registry/new-york-v4/ui
+
+
+insta-panel/
+├── src/
+│   ├── app/                # روت‌های سایت
+│   ├── components/         # کامپوننت‌های پروژه
+│   │   ├── ui/             # کامپوننت‌های پایه (shadcn)
+│   │   ├── dashboard/      # کامپوننت‌های خاص داشبورد (Sidebar, Header)
+│   │   ├── forms/          # فرم‌های ثبت محصول یا تنظیمات
+│   │   ├── charts/         # نمودارهای تحلیلی (مثل Recharts)
+│   │   └── tables/         # جدول‌های مدیریت سفارشات
+│   ├── lib/                # کدهای کمکی
+│   │   ├── utils.ts        # تابع cn معروف
+│   │   ├── prisma.ts       # کلاینت دیتابیس
+│   │   └── auth.ts         # پیکربندی احراز هویت
+│   ├── actions/            # Server Actions (فقط منطق بک‌اند)
+│   ├── types/              # اینترفیس‌های TS (مثلا Product, Order)
+│   └── hooks/              # هوک‌های سفارشی (مثل use-media-query)
+├── public/
+├── package.json
+├── tailwind.config.ts      # در ریشه بماند
+└── tsconfig.json           # باید آپدیت شود (path alias)
+
+
+خیلی خوبه برای یادگیری. من دقیقاً همون‌طور که گفتی عمل می‌کنم: **کد کامل نمی‌دم**، فقط راهنمایی، معماری، و تکه‌کدهای کوچک می‌دم تا خودت بسازی.
+
+بیایم این پروژه رو **درست و حرفه‌ای شروع کنیم** چون ۸۰٪ موفقیت این نوع پروژه‌ها در **setup اولیه و معماری** است.
+
+---
+
+# قدم 1 — ایجاد پروژه
+
+اول پروژه را با App Router بساز.
+
+```bash
+npx create-next-app@latest instagram-saas-dashboard
+```
+
+گزینه‌ها:
+
+- TypeScript → ✅
+- Tailwind → ✅
+- App Router → ✅
+- src directory → ترجیحاً ✅
+- ESLint → ✅
+
+بعد نصب پکیج‌ها:
+
+```bash
+npm install prisma @prisma/client
+npm install next-auth
+npm install react-hook-form zod
+npm install recharts
+npm install zustand
+npm install bcrypt
+```
+
+برای shadcn:
+
+```bash
+npx shadcn-ui@latest init
+```
+
+---
+
+# قدم 2 — ساختار پروژه
+
+قبل از هر کدی، **ساختار فولدرها** را بساز.
+
+چیزی شبیه این:
+
+```
+src
+ app
+  (auth)
+   login
+   register
+
+  (dashboard)
+   dashboard
+   products
+   customers
+   orders
+   analytics
+   settings
+
+  api
+
+ components
+  ui
+  dashboard
+  forms
+  charts
+  tables
+
+ lib
+  prisma
+  auth
+  utils
+
+ actions
+  products
+  orders
+  customers
+
+ types
+```
+
+چند نکته مهم:
+
+- `(auth)` و `(dashboard)` **route group** هستند.
+- dashboard layout جدا خواهد داشت.
+- تمام CRUD ها بهتر است در **server actions** باشند.
+
+---
+
+# قدم 3 — Prisma Setup
+
+Prisma را init کن:
+
+```bash
+npx prisma init
+```
+
+این فایل ساخته می‌شود:
+
+```
+prisma/schema.prisma
+```
+
+حالا سوال مهم برای طراحی دیتابیس:
+
+### چرا `userId` در همه جدول‌ها هست؟
+
+چون پروژه **multi-tenant SaaS** است.
+
+یعنی:
+
+```
+User A → فقط داده خودش
+User B → فقط داده خودش
+```
+
+پس تمام query ها باید شبیه این باشند:
+
+```ts
+where: {
+  userId: session.user.id
+}
+```
+
+---
+
+# قدم 4 — اولین کار واقعی
+
+قبل از auth و dashboard، **اول این سه چیز را کامل کن:**
+
+1️⃣ Prisma schema  
+2️⃣ Prisma client  
+3️⃣ اتصال به PostgreSQL  
+
+اگر این‌ها درست نباشد کل پروژه مشکل می‌خورد.
+
+---
+
+# تمرین برای تو (قدم بعدی)
+
+الان این کار را انجام بده:
+
+در `schema.prisma` این مدل‌ها را طراحی کن:
+
+- User
+- Product
+- Customer
+- Order
+
+نکات:
+
+- relationship بین Order و Product
+- relationship بین Order و Customer
+- userId در همه مدل‌ها
+- enum برای Order status
+
+---
+
+نمونه‌ای از چیزی که باید فکرش را بکنی:
+
+```
+Order
+- id
+- customerId
+- productId
+- quantity
+- price
+- status
+- userId
+```
+
+اما خودت باید:
+
+- relation ها
+- enum
+- defaults
+- indexes
+
+را طراحی کنی.
+
+---
+
+# وقتی schema را نوشتی
+
+این کارها را بکن:
+
+```
+npx prisma migrate dev
+```
+
+---
+
+# وقتی انجام دادی
+
+schema.prisma خودت را بفرست.
+
+من بررسی می‌کنم:
+
+- آیا relation ها درست هستند
+- آیا multi-user isolation درست است
+- آیا برای production مناسب است
+
+و بعد می‌رویم سراغ:
+
+**NextAuth + Middleware + Protected Dashboard**
+
+که یکی از مهم‌ترین قسمت‌های این پروژه است.
