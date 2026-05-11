@@ -1,0 +1,490 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Project Specification - Instagram Shop Manager SaaS</title>
+    <style>
+      body {
+        font-family: Tahoma, Arial, sans-serif;
+        line-height: 1.9;
+        max-width: 1000px;
+        margin: 40px auto;
+        padding: 20px;
+        background: #f8fafc;
+        color: #1e293b;
+      }
+      h1,
+      h2,
+      h3,
+      h4 {
+        color: #0f172a;
+      }
+      h1 {
+        border-bottom: 3px solid #2563eb;
+        padding-bottom: 10px;
+      }
+      h2 {
+        margin-top: 40px;
+        border-right: 5px solid #2563eb;
+        padding-right: 10px;
+        background: #eff6ff;
+      }
+      h3 {
+        margin-top: 24px;
+        color: #1d4ed8;
+      }
+      code,
+      pre {
+        background: #e2e8f0;
+        padding: 2px 6px;
+        border-radius: 6px;
+        font-family: Consolas, monospace;
+      }
+      pre {
+        padding: 14px;
+        overflow-x: auto;
+        white-space: pre-wrap;
+      }
+      ul {
+        padding-right: 20px;
+      }
+      li {
+        margin-bottom: 8px;
+      }
+      .section {
+        background: white;
+        padding: 20px;
+        margin-top: 20px;
+        border-radius: 14px;
+        box-shadow: 0 4px 16px rgba(0, 0, 0, 0.06);
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Project Specification<br />Instagram Shop Manager SaaS</h1>
+
+    <div class="section">
+      <h2>1. Overview</h2>
+      <p>یک SaaS dashboard برای فروشنده‌های اینستاگرامی که بتوانند:</p>
+      <ul>
+        <li>سفارش‌ها را مدیریت کنند</li>
+        <li>محصولات را مدیریت کنند</li>
+        <li>مشتری‌ها را ذخیره کنند</li>
+        <li>آمار فروش ببینند</li>
+      </ul>
+      <p>
+        سیستم <strong>multi-user</strong> است و هر کاربر فقط داده‌های مربوط به
+        فروشگاه خودش را می‌بیند.
+      </p>
+    </div>
+
+    <div class="section">
+      <h2>2. Technical Stack</h2>
+
+      <h3>Core Framework</h3>
+      <ul>
+        <li>Next.js (App Router)</li>
+        <li>React</li>
+        <li>TypeScript</li>
+      </ul>
+
+      <h3>Styling</h3>
+      <ul>
+        <li>TailwindCSS</li>
+        <li>shadcn/ui</li>
+      </ul>
+
+      <h3>Database</h3>
+      <ul>
+        <li>PostgreSQL</li>
+      </ul>
+
+      <h3>ORM</h3>
+      <ul>
+        <li>Prisma</li>
+      </ul>
+
+      <h3>Authentication</h3>
+      <ul>
+        <li>Auth.js (NextAuth)</li>
+      </ul>
+
+      <h3>Charts</h3>
+      <ul>
+        <li>Recharts</li>
+      </ul>
+
+      <h3>Validation</h3>
+      <ul>
+        <li>Zod</li>
+      </ul>
+
+      <h3>Forms</h3>
+      <ul>
+        <li>React Hook Form</li>
+      </ul>
+
+      <h3>State Management</h3>
+      <ul>
+        <li>Zustand</li>
+      </ul>
+
+      <h3>Deployment</h3>
+      <ul>
+        <li>Vercel</li>
+      </ul>
+    </div>
+
+    <div class="section">
+      <h2>3. Next.js Concepts That Must Be Used</h2>
+
+      <h3>App Router</h3>
+      <ul>
+        <li>nested layouts</li>
+        <li>route groups</li>
+        <li><code>loading.tsx</code></li>
+        <li><code>error.tsx</code></li>
+      </ul>
+
+      <h3>Server Components</h3>
+      <p>برای:</p>
+      <ul>
+        <li>dashboard statistics</li>
+        <li>analytics data</li>
+      </ul>
+
+      <h3>Client Components</h3>
+      <p>برای:</p>
+      <ul>
+        <li>forms</li>
+        <li>charts</li>
+        <li>interactive tables</li>
+      </ul>
+
+      <h3>Server Actions</h3>
+      <p>برای:</p>
+      <ul>
+        <li>create order</li>
+        <li>update product</li>
+        <li>delete customer</li>
+        <li>change order status</li>
+      </ul>
+
+      <h3>Route Handlers</h3>
+      <p>برای API هایی که لازم است.</p>
+      <pre>
+/app/api/orders/route.ts
+/app/api/products/route.ts</pre
+      >
+
+      <h3>Middleware</h3>
+      <p>برای:</p>
+      <ul>
+        <li>route protection</li>
+        <li>redirect اگر کاربر login نکرده</li>
+      </ul>
+    </div>
+
+    <div class="section">
+      <h2>4. Core Features</h2>
+
+      <h3>4.1 Authentication</h3>
+      <p>کاربر باید بتواند:</p>
+      <ul>
+        <li>register</li>
+        <li>login</li>
+        <li>logout</li>
+      </ul>
+      <p>Session باید persistent باشد.</p>
+      <p>Protected routes:</p>
+      <pre>/dashboard/*</pre>
+      <p>اگر کاربر login نکرده باشد → redirect به <code>/login</code></p>
+
+      <h3>4.2 Dashboard</h3>
+      <p>صفحه اصلی dashboard باید شامل:</p>
+
+      <h4>Statistic Cards</h4>
+      <ul>
+        <li>today sales</li>
+        <li>monthly sales</li>
+        <li>total orders</li>
+        <li>total customers</li>
+      </ul>
+
+      <h4>Charts</h4>
+      <ol>
+        <li>Daily sales chart</li>
+        <li>Orders over time</li>
+      </ol>
+      <p>Data باید از database خوانده شود.</p>
+
+      <h3>4.3 Product Management</h3>
+      <p>صفحه:</p>
+      <pre>/dashboard/products</pre>
+
+      <p>قابلیت‌ها:</p>
+
+      <h4>Create product</h4>
+      <p>اطلاعات:</p>
+      <ul>
+        <li>name</li>
+        <li>price</li>
+        <li>stock</li>
+        <li>image (optional)</li>
+      </ul>
+
+      <h4>Edit product</h4>
+      <h4>Delete product</h4>
+
+      <h4>Product List</h4>
+      <p>ستون‌ها:</p>
+      <ul>
+        <li>name</li>
+        <li>price</li>
+        <li>stock</li>
+        <li>createdAt</li>
+      </ul>
+
+      <h3>4.4 Customer Management</h3>
+      <p>صفحه:</p>
+      <pre>/dashboard/customers</pre>
+
+      <p>اطلاعات مشتری:</p>
+      <ul>
+        <li>name</li>
+        <li>phone</li>
+        <li>total orders</li>
+        <li>total spent</li>
+      </ul>
+
+      <p>قابلیت‌ها:</p>
+      <ul>
+        <li>create customer</li>
+        <li>edit customer</li>
+        <li>delete customer</li>
+        <li>view customer orders</li>
+      </ul>
+
+      <h3>4.5 Order Management</h3>
+      <p>صفحه:</p>
+      <pre>/dashboard/orders</pre>
+
+      <p>اطلاعات سفارش:</p>
+      <ul>
+        <li>customer</li>
+        <li>product</li>
+        <li>price</li>
+        <li>quantity</li>
+        <li>status</li>
+        <li>createdAt</li>
+      </ul>
+
+      <h4>Order Status</h4>
+      <p>مقادیر:</p>
+      <ul>
+        <li>new</li>
+        <li>preparing</li>
+        <li>shipped</li>
+        <li>delivered</li>
+        <li>cancelled</li>
+      </ul>
+
+      <p>کاربر باید بتواند:</p>
+      <ul>
+        <li>create order</li>
+        <li>change status</li>
+        <li>edit order</li>
+        <li>delete order</li>
+      </ul>
+
+      <h3>4.6 Analytics</h3>
+      <p>صفحه:</p>
+      <pre>/dashboard/analytics</pre>
+
+      <p>نمودارها:</p>
+      <ul>
+        <li>Sales by day</li>
+        <li>Top products</li>
+        <li>Orders per day</li>
+      </ul>
+
+      <h3>4.7 Settings</h3>
+      <p>صفحه:</p>
+      <pre>/dashboard/settings</pre>
+
+      <p>کاربر بتواند:</p>
+      <ul>
+        <li>shop name</li>
+        <li>profile name</li>
+        <li>password change</li>
+        <li>logo upload (optional)</li>
+      </ul>
+    </div>
+
+    <div class="section">
+      <h2>5. Database Schema</h2>
+
+      <h3>User</h3>
+      <pre>
+User
+id
+email
+password
+name
+shopName
+createdAt</pre
+      >
+
+      <h3>Product</h3>
+      <pre>
+Product
+id
+name
+price
+stock
+image
+userId
+createdAt</pre
+      >
+
+      <h3>Customer</h3>
+      <pre>
+Customer
+id
+name
+phone
+userId
+createdAt</pre
+      >
+
+      <h3>Order</h3>
+      <pre>
+Order
+id
+customerId
+productId
+quantity
+price
+status
+userId
+createdAt</pre
+      >
+    </div>
+
+    <div class="section">
+      <h2>6. Folder Structure (Next.js)</h2>
+      <p>نمونه ساختار پیشنهادی:</p>
+      <pre>
+app
+  (auth)
+    login
+    register
+
+  (dashboard)
+    dashboard
+    orders
+    products
+    customers
+    analytics
+    settings
+
+  api
+
+components
+  dashboard
+  charts
+  forms
+  tables
+  ui
+
+lib
+  prisma
+  auth
+  utils
+
+actions
+  orders
+  products
+  customers
+
+types</pre
+      >
+    </div>
+
+    <div class="section">
+      <h2>7. UI Requirements</h2>
+      <p>Dashboard باید شامل:</p>
+
+      <h3>Sidebar</h3>
+      <ul>
+        <li>Dashboard</li>
+        <li>Orders</li>
+        <li>Products</li>
+        <li>Customers</li>
+        <li>Analytics</li>
+        <li>Settings</li>
+      </ul>
+
+      <h3>Topbar</h3>
+      <ul>
+        <li>user profile</li>
+        <li>logout</li>
+      </ul>
+    </div>
+
+    <div class="section">
+      <h2>8. Performance Requirements</h2>
+      <p>باید از این موارد استفاده کنی:</p>
+      <ul>
+        <li>server components برای data fetching</li>
+        <li>pagination برای lists</li>
+        <li>dynamic imports برای charts</li>
+        <li>next/image برای تصاویر</li>
+      </ul>
+    </div>
+
+    <div class="section">
+      <h2>9. Security</h2>
+      <p>حداقل موارد:</p>
+      <ul>
+        <li>password hashing (bcrypt)</li>
+        <li>user isolation (هر کاربر فقط داده خودش را ببیند)</li>
+        <li>input validation با Zod</li>
+      </ul>
+    </div>
+
+    <div class="section">
+      <h2>10. Optional Advanced Features</h2>
+      <p>اگر خواستی پروژه سطح بالاتر شود:</p>
+      <ul>
+        <li>CSV Export</li>
+        <li>Dark Mode</li>
+        <li>Search</li>
+        <li>Pagination</li>
+        <li>File Upload</li>
+        <li>Role system</li>
+        <li>Real-time updates</li>
+      </ul>
+    </div>
+
+    <div class="section">
+      <h2>11. What You Will Learn</h2>
+      <p>اگر این پروژه را کامل بسازی:</p>
+      <ul>
+        <li>production Next.js architecture</li>
+        <li>server actions</li>
+        <li>auth system</li>
+        <li>CRUD patterns</li>
+        <li>database design</li>
+        <li>dashboard UI patterns</li>
+        <li>multi-user SaaS logic</li>
+      </ul>
+
+      <p>
+        این دقیقاً همان نوع پروژه‌ای است که در
+        <strong>portfolio یک Next.js developer حرفه‌ای</strong> دیده می‌شود.
+      </p>
+    </div>
+  </body>
+</html>
